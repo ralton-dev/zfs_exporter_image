@@ -25,7 +25,7 @@ RUN curl -fsSL \
  && mv "zfs_exporter-${ZFS_EXPORTER_VERSION}.linux-${TARGETARCH}/zfs_exporter" /zfs_exporter \
  && chmod +x /zfs_exporter
 
-FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
 ARG ZFS_EXPORTER_VERSION
 # org.opencontainers.image.version + .revision + .created come from
 # docker/metadata-action in the GHA workflow (driven by the git tag),
