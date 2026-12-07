@@ -13,7 +13,7 @@
 
 ARG ZFS_EXPORTER_VERSION=2.5.2
 
-FROM --platform=$BUILDPLATFORM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS download
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS download
 ARG ZFS_EXPORTER_VERSION
 ARG TARGETARCH
 WORKDIR /tmp
@@ -25,7 +25,7 @@ RUN curl -fsSL \
  && mv "zfs_exporter-${ZFS_EXPORTER_VERSION}.linux-${TARGETARCH}/zfs_exporter" /zfs_exporter \
  && chmod +x /zfs_exporter
 
-FROM ubuntu:24.04@sha256:562111b88caa79c71391c0c4d3c2114a7d5c35915c20561fd893cb1e07929e6b
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 ARG ZFS_EXPORTER_VERSION
 # org.opencontainers.image.version + .revision + .created come from
 # docker/metadata-action in the GHA workflow (driven by the git tag),
